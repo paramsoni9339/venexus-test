@@ -103,27 +103,22 @@ export default function TeamPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0a1931] via-[#1a2332] to-[#232b3e]">
+    <div className="min-h-screen bg-background text-foreground">
       <Header />
 
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4">
         <div className="max-w-7xl mx-auto">
           <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "About", href: "/about" },
-              { label: "Team", href: "/about/team" },
-            ]}
+            items={[{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "Team", href: "/about/team" }]}
           />
           <div className="text-center mt-8">
-            <Badge className="mb-6 bg-purple-500/20 text-purple-400 border-purple-400/30">Our Leadership Team</Badge>
-            <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 bg-gradient-to-r from-white via-purple-100 to-amber-200 bg-clip-text text-transparent">
+            <Badge className="mb-6 bg-purple-500/20 text-purple-400 border-purple-400/30 dark:bg-purple-900/30 dark:text-purple-200">Our Leadership Team</Badge>
+            <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight mb-8 text-gray-900 dark:text-white">
               Meet the Experts Behind Your Success
             </h1>
-            <p className="text-xl lg:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              Our diverse team of seasoned professionals brings together decades of experience from the world's leading
-              financial institutions, combining traditional expertise with innovative thinking.
+            <p className="text-xl lg:text-2xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed">
+              Our diverse team of seasoned professionals brings together decades of experience from the world's leading financial institutions, combining traditional expertise with innovative thinking.
             </p>
           </div>
         </div>
@@ -136,7 +131,7 @@ export default function TeamPage() {
             {teamMembers.map((member, index) => (
               <Card
                 key={index}
-                className="bg-gradient-to-br from-white/10 to-white/5 border-white/20 backdrop-blur-xl hover:from-white/15 hover:to-white/10 transition-all duration-500 hover:scale-105 group overflow-hidden"
+                className="bg-card border border-card-foreground/10 dark:border-card-foreground/20 backdrop-blur-xl hover:scale-105 transition-all duration-500 group overflow-hidden"
               >
                 <CardContent className="p-0">
                   <div className="relative overflow-hidden">
@@ -152,21 +147,21 @@ export default function TeamPage() {
                         <div className="flex space-x-3 justify-center">
                           <a
                             href={member.social.linkedin}
-                            className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors"
+                            className="w-10 h-10 bg-background/80 dark:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors"
                           >
-                            <Linkedin className="w-5 h-5 text-white" />
+                            <Linkedin className="w-5 h-5 text-foreground dark:text-white" />
                           </a>
                           <a
                             href={member.social.twitter}
-                            className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-blue-400 transition-colors"
+                            className="w-10 h-10 bg-background/80 dark:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-blue-400 transition-colors"
                           >
-                            <Twitter className="w-5 h-5 text-white" />
+                            <Twitter className="w-5 h-5 text-foreground dark:text-white" />
                           </a>
                           <a
                             href={`mailto:${member.social.email}`}
-                            className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-green-500 transition-colors"
+                            className="w-10 h-10 bg-background/80 dark:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-green-500 transition-colors"
                           >
-                            <Mail className="w-5 h-5 text-white" />
+                            <Mail className="w-5 h-5 text-foreground dark:text-white" />
                           </a>
                         </div>
                       </div>
@@ -174,36 +169,34 @@ export default function TeamPage() {
                   </div>
 
                   <div className="p-8">
-                    <h3 className="text-2xl font-bold text-white mb-2">{member.name}</h3>
-                    <Badge className="mb-4 bg-amber-500/20 text-amber-400 border-amber-400/30">{member.role}</Badge>
-                    <p className="text-gray-300 mb-6 leading-relaxed">{member.bio}</p>
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{member.name}</h3>
+                    <Badge className="mb-4 bg-amber-500/20 text-amber-400 border-amber-400/30 dark:bg-amber-900/30 dark:text-amber-200">{member.role}</Badge>
+                    <p className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">{member.bio}</p>
 
                     <div className="space-y-4">
                       <div className="flex items-start">
                         <GraduationCap className="w-5 h-5 text-blue-400 mr-3 mt-1 flex-shrink-0" />
                         <div>
-                          <h4 className="font-semibold text-white text-sm">Education</h4>
-                          <p className="text-gray-400 text-sm">{member.education}</p>
+                          <h4 className="font-semibold text-gray-900 dark:text-white text-sm">Education</h4>
+                          <p className="text-gray-700 dark:text-gray-300 text-sm">{member.education}</p>
                         </div>
                       </div>
 
                       <div className="flex items-start">
                         <Building className="w-5 h-5 text-green-400 mr-3 mt-1 flex-shrink-0" />
                         <div>
-                          <h4 className="font-semibold text-white text-sm">Experience</h4>
-                          <p className="text-gray-400 text-sm">{member.experience}</p>
+                          <h4 className="font-semibold text-gray-900 dark:text-white text-sm">Experience</h4>
+                          <p className="text-gray-700 dark:text-gray-300 text-sm">{member.experience}</p>
                         </div>
                       </div>
 
                       <div className="flex items-start">
                         <Award className="w-5 h-5 text-purple-400 mr-3 mt-1 flex-shrink-0" />
                         <div>
-                          <h4 className="font-semibold text-white text-sm mb-2">Specialties</h4>
+                          <h4 className="font-semibold text-gray-900 dark:text-white text-sm mb-2">Specialties</h4>
                           <div className="flex flex-wrap gap-2">
                             {member.specialties.map((specialty, idx) => (
-                              <Badge key={idx} className={`text-xs ${getSpecialtyColor(idx)}`}>
-                                {specialty}
-                              </Badge>
+                              <Badge key={idx} className={`text-xs ${getSpecialtyColor(idx)}`}>{specialty}</Badge>
                             ))}
                           </div>
                         </div>
@@ -218,12 +211,11 @@ export default function TeamPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-black/20 backdrop-blur-sm">
+      <section className="py-20 px-4 bg-secondary dark:bg-black/20 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6 text-white">Ready to Work with Our Expert Team?</h2>
-          <p className="text-xl text-gray-300 mb-8">
-            Schedule a consultation with our experienced professionals and discover how we can help you achieve your
-            financial goals.
+          <h2 className="text-4xl font-bold mb-6 text-gray-900 dark:text-white">Ready to Work with Our Expert Team?</h2>
+          <p className="text-xl text-gray-700 dark:text-gray-300 mb-8">
+            Schedule a consultation with our experienced professionals and discover how we can help you achieve your financial goals.
           </p>
           <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/25">
             Schedule a Consultation
