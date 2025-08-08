@@ -1,0 +1,176 @@
+/*==============================================
+    Vission Mission Sec
+===============================================*/
+
+.vission-mission-sec {
+    position: relative;
+    display: block;
+    z-index: 2;
+}
+
+.vission-mission__left {
+    position: relative;
+    display: block;
+}
+
+.vission-mission__single {
+    position: relative;
+    display: block;
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    background-color: var(--surface-color);
+    padding: 40px 30px 43px;
+    transition: all 500ms ease;
+    height: 100%;
+}
+
+.vission-mission__single:hover {
+    transform: translateY(-10px);
+}
+
+.vission-mission__icon {
+    height: 58px;
+    width: 58px;
+    background-color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vission-mission__icon span {
+    font-size: 25px;
+    color: var(--contrast-color);
+    transition: all 500ms linear;
+}
+
+.vission-mission__single:hover .vission-mission__icon span {
+    transform: rotateY(360deg);
+}
+
+.vission-mission__title {
+    font-size: 30px;
+    font-weight: 500;
+    margin-top: 34px;
+    margin-bottom: 13px;
+}
+
+.vission-mission__title a {
+    color: var(--heading-color);
+    transition: all 500ms ease;
+}
+
+.vission-mission__title a:hover {
+    color: var(--accent-color);
+}
+
+.vission-mission__text {
+    margin: 0;
+}
+
+.vission-mission__video-box {
+    position: relative;
+    display: block;
+}
+
+.vission-mission__video-box-img {
+    position: relative;
+    display: block;
+    background-color: var(--heading-color);
+    overflow: hidden;
+}
+
+.vission-mission__video-box-img::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    content: '';
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, .2);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    z-index: 1;
+}
+
+.vission-mission__video-box-img:hover:before {
+    animation: circle .75s;
+}
+
+.vission-mission__video-box-img>img {
+    width: 100%;
+    mix-blend-mode: luminosity;
+}
+
+.vission-mission__video-icon {
+    height: 75px;
+    width: 75px;
+    background-color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 45px;
+    bottom: 45px;
+    z-index: 1;
+}
+
+.vission-mission__video-icon span {
+    font-size: 30px;
+    color: var(--contrast-color);
+    transition: all 0.5s ease;
+}
+
+.vission-mission__video-icon:hover span {
+    color: var(--heading-color);
+}
+
+.vission-mission__video-link .ripple,
+.vission-mission__video-icon .ripple:before,
+.vission-mission__video-icon .ripple:after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 75px;
+    height: 75px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 0 rgba(0, 0, 128, 0.6);
+    animation: ripple 3s infinite;
+}
+
+.vission-mission__video-icon .ripple:before {
+    animation-delay: 0.9s;
+    content: "";
+    position: absolute;
+}
+
+.vission-mission__video-icon .ripple:after {
+    animation-delay: 0.6s;
+    content: "";
+    position: absolute;
+}
+
+@keyframes circle {
+    0% {
+        opacity: 1;
+        width: 0;
+        height: 0;
+    }
+
+    100% {
+        opacity: 0;
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/*--------------------------------------------------------------
+# Vission Mission Two
+--------------------------------------------------------------*/
+.vission-mission-two {
+    padding-top: 120px;
+}
+
+/*--------------------------------------------------------------
+# End
+--------------------------------------------------------------*/
